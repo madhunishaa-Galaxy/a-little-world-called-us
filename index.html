@@ -1,239 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little World Called Us ♡</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap');
-
-:root {
-  --pink:#e9aebc; --rose:#b96f83; --cream:#fff9f1;
-  --paper:#fffdf9; --ink:#634b50; --lav:#e9e0f2;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-button{font:inherit;cursor:pointer}
-.hero{
- min-height:100vh;display:flex;align-items:center;justify-content:center;
- text-align:center;padding:50px 20px;position:relative;overflow:hidden;
- background:radial-gradient(circle at 20% 20%,#f7dce2,transparent 35%),
- radial-gradient(circle at 85% 75%,#e9e0f2,transparent 32%),#fff8f0
-}
-.hero-inner{max-width:700px;position:relative;z-index:1}
-.eyebrow{font-family:'Caveat';font-size:25px;color:var(--rose)}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
-.hero h1{font-size:clamp(43px,8vw,76px);line-height:1.08;margin:15px 0;color:#895565}
-.hero p{font-size:16px;line-height:1.8;max-width:480px;margin:18px auto}
-.bear{font-size:65px;display:block;margin:18px auto;animation:bob 2.5s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
-.btn{
- border:0;background:#b9788a;color:white;padding:14px 25px;border-radius:30px;
- box-shadow:0 6px 15px #b9788a33;transition:.2s
-}
-.btn:hover{transform:translateY(-3px);background:#9e5f73}
-nav{position:sticky;top:0;z-index:10;background:#fffaf2ee;backdrop-filter:blur(10px);
- display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid #efdce0}
-nav a{color:#805c67;text-decoration:none;font-size:12px;padding:8px 11px;border-radius:20px}
-nav a:hover{background:#f4e1e5}
-section{padding:75px 20px;max-width:1050px;margin:auto}
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{font-size:clamp(30px,5vw,43px);margin:8px}
-.section-heading p{font-family:'Caveat';font-size:23px;color:#ad7785;margin:5px}
-.paper{background:var(--paper);padding:25px;border-radius:5px;box-shadow:0 7px 25px #79545b12;
- border:1px solid #f0e3df;position:relative}
-.paper:after{content:"";position:absolute;inset:7px;border:1px dashed #e9cdd2;pointer-events:none}
-.timeline{max-width:650px;margin:auto;display:grid;gap:17px}
-.timeline .paper{padding:22px 27px}
-.timeline h3{margin:5px 0;color:#a56779}
-.date{font-family:'Caveat';font-size:19px;color:#b77c8a}
-.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.polaroid{background:white;padding:12px 12px 25px;box-shadow:0 5px 18px #79545b20;transform:rotate(-1deg);transition:.25s}
-.polaroid:nth-child(even){transform:rotate(2deg)}
-.polaroid:hover{transform:rotate(0) translateY(-6px)}
-.photo-placeholder{height:190px;background:linear-gradient(135deg,#f6dce1,#f3e8dc,#e8e0f0);
- display:grid;place-items:center;text-align:center;color:#9b6e7b;font-size:43px}
-.photo-placeholder small{display:block;font-size:12px}
-.polaroid p{text-align:center;font-family:'Caveat';font-size:21px;margin:13px 0 0}
-.quiz{max-width:650px;margin:auto;text-align:center}
-.quiz-question{font-family:'Playfair Display';font-size:23px;margin:12px 0 20px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.answer{background:#fff;border:1px solid #e8cbd2;border-radius:14px;padding:14px;color:#795663}
-.answer:hover,.answer.selected{background:#f7e5e9;border-color:#c88999}
-.feedback{min-height:30px;margin:18px;font-family:'Caveat';font-size:22px;color:#a15e75}
-.envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
-.envelope{background:#f4e3e6;border:1px solid #e8cbd2;border-radius:12px;padding:25px 15px;text-align:center;
- color:#805664;transition:.2s}
-.envelope:hover{transform:translateY(-5px);background:#f0d9e0}
-.envelope span{display:block;font-size:38px;margin-bottom:8px}
-.letter{display:none;margin-top:20px;line-height:1.8}
-.letter.show{display:block}
-.bucket{max-width:650px;margin:auto;display:grid;gap:12px}
-.bucket label{background:white;padding:15px 18px;border-radius:12px;border:1px solid #f0dfe1;cursor:pointer}
-.bucket input{accent-color:#b9788a;margin-right:10px}
-.final-letter{max-width:720px;margin:auto;text-align:center;line-height:2}
-footer{text-align:center;padding:35px 15px;color:#a87b86;font-family:'Caveat';font-size:22px}
-.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:20;animation:rise 5s linear forwards}
-@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@media(max-width:550px){
- section{padding:55px 17px}.answers{grid-template-columns:1fr}
- nav{gap:2px}nav a{font-size:11px;padding:7px}
- .photo-placeholder{height:165px}
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--ink:#493b3b;--muted:#8c7775;--rose:#c77d82;--pink:#f4dfe0;--cream:#fffaf4;--paper:#fffdf9;--line:#ead7d1;--green:#9aa994}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}button{font:inherit}.wrap{width:min(1080px,92%);margin:auto}.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#f7e8e4 0,transparent 30%),radial-gradient(circle at 85% 80%,#f2e6d9 0,transparent 32%),var(--cream)}.hero:before,.hero:after{content:'♡';position:absolute;color:#e7b9bb;font-size:clamp(90px,18vw,190px);opacity:.25}.hero:before{top:8%;left:7%;transform:rotate(-18deg)}.hero:after{right:7%;bottom:5%;transform:rotate(15deg)}.hero-inner{max-width:760px;position:relative;z-index:1}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--rose);font-weight:700}.hero h1{font:600 clamp(3rem,8vw,6.3rem)/1.08 'Playfair Display',serif;margin:18px 0}.hero h1 em{color:var(--rose);font-weight:500}.hero p{max-width:570px;margin:18px auto;color:var(--muted);font-size:1.06rem}.date-pill{display:inline-block;margin:16px 0 24px;padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:#fff9;font-size:.88rem}.btn{display:inline-block;border:0;border-radius:99px;padding:13px 23px;background:var(--rose);color:white;text-decoration:none;cursor:pointer;box-shadow:0 7px 18px #c77d822c;transition:.2s}.btn:hover{transform:translateY(-2px);background:#b86e75}.tiny{font-size:.82rem;color:var(--muted)}section{padding:82px 0}.section-head{text-align:center;max-width:670px;margin:0 auto 38px}.section-head h2{font:600 clamp(2rem,5vw,3.2rem)/1.2 'Playfair Display',serif;margin:9px 0 12px}.section-head p{color:var(--muted);margin:0}.paper{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,44px);box-shadow:0 12px 35px #6e4c4310}.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.story-card{background:var(--paper);border:1px solid var(--line);padding:25px;border-radius:18px}.story-card .num{font:italic 1.7rem 'Playfair Display';color:var(--rose)}.story-card h3{font:600 1.35rem 'Playfair Display';margin:6px 0}.story-card p{color:var(--muted);margin:0}.quote{font:italic 1.3rem 'Playfair Display';color:var(--rose);text-align:center;margin:26px auto;max-width:620px}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.photo{background:#fff;padding:9px 9px 30px;border:1px solid #eaded8;box-shadow:0 7px 18px #493b3b12;transform:rotate(var(--tilt));transition:.25s}.photo:hover{transform:rotate(0) translateY(-5px);z-index:2}.photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f2e7e2}.photo figcaption{text-align:center;font:italic .92rem 'Playfair Display';color:var(--muted);padding-top:9px}.qualities{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.quality{padding:24px;background:#fff8f5;border-radius:18px;border:1px solid var(--line)}.quality .emoji{font-size:1.8rem}.quality h3{font:600 1.25rem 'Playfair Display';margin:8px 0}.quality p{color:var(--muted);margin:0;font-size:.94rem}.chat{max-width:510px;margin:25px auto;background:#e9f4e6;border-radius:20px;padding:20px}.bubble{max-width:85%;padding:10px 14px;border-radius:15px;margin:10px 0;background:#fff;box-shadow:0 2px 7px #0000000a}.bubble.mine{margin-left:auto;background:#d9f2d1}.bubble small{display:block;font-size:.68rem;color:#82907d;margin-bottom:3px}.bucket{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.bucket div{padding:15px 17px;border-radius:13px;background:#fff;border:1px dashed #dfb9b8}.bucket span{margin-right:8px}.quizbox{max-width:650px;margin:auto}.question{font:600 1.45rem 'Playfair Display';margin-bottom:18px}.answers{display:grid;gap:10px}.answers button{border:1px solid var(--line);background:#fff;padding:13px 16px;border-radius:12px;text-align:left;color:var(--ink);cursor:pointer}.answers button:hover{border-color:var(--rose);background:#fff5f4}.feedback{min-height:30px;color:var(--rose);font-weight:600;margin-top:14px}.open-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.envelope{border:1px solid var(--line);background:#fff;padding:22px 15px;border-radius:16px;text-align:center;cursor:pointer;transition:.2s}.envelope:hover{transform:translateY(-3px);background:#fff5f4}.envelope b{display:block;font:600 1.1rem 'Playfair Display';margin:8px 0}.letter{font:1.04rem/2 'Playfair Display',serif;white-space:pre-line}.footer{text-align:center;padding:50px 20px;color:var(--muted);background:#f8eeea}.modal{display:none;position:fixed;inset:0;background:#2e2222a8;z-index:10;padding:20px;place-items:center}.modal.show{display:grid}.modal-card{max-width:520px;width:100%;background:var(--cream);padding:30px;border-radius:20px;position:relative}.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.heart{position:absolute;bottom:-30px;color:#d98d94;animation:float 8s linear forwards;opacity:.7}@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:760px){.photo-grid{grid-template-columns:repeat(2,1fr)}.qualities{grid-template-columns:1fr}.open-grid{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}}@media(max-width:420px){.bucket{grid-template-columns:1fr}.photo-grid{gap:12px}}
 </style>
 </head>
 <body>
+<div class="hearts" id="hearts"></div>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">A little world made just for us</div><h1>To my <em>Vishaliii kutty</em> ♡</h1><p>From two university friends to two people building a future together. This is a little scrapbook of us — our memories, our silly moments, and all the love in between.</p><div class="date-pill">25 November 2024 · The day our story began</div><br><a class="btn" href="#our-story">Open our little world ♡</a><p class="tiny">Made with love by your Gundu kutty</p></div></header>
+<main>
+<section id="our-story"><div class="wrap"><div class="section-head"><div class="eyebrow">Where it all began</div><h2>Our little story</h2><p>It started at university, with a friendship that slowly became something much more.</p></div><div class="story-grid"><article class="story-card"><div class="num">01</div><h3>First, a lovely friend</h3><p>We met in our first year at university. You became my first nicest guy friend — someone who stood beside me through ups and downs, helped me through hard situations and made life feel a little less heavy.</p></article><article class="story-card"><div class="num">02</div><h3>A feeling that grew</h3><p>After a few months, you had already started falling for me. I took my time, and eventually I found the courage to tell you how I felt too.</p></article><article class="story-card"><div class="num">03</div><h3>25 November 2024</h3><p>November was a difficult month for me. You stayed, supported me and helped me heal. Then, during one WhatsApp conversation, you asked me a question that changed our story.</p></article><article class="story-card"><div class="num">04</div><h3>And then, there was us</h3><p>You asked, “ena venum onaku?” And I answered, “nee tha venu.” I said it twice. And just like that, our friendship became our love story.</p></article></div><div class="quote">“We have to think how to solve the problem, not to win the conversation.”</div></div></section>
+<section style="background:#fbf0ed"><div class="wrap"><div class="section-head"><div class="eyebrow">Little moments, big feelings</div><h2>Our photo diary</h2><p>Twenty-three little snapshots of a world I love being part of. ♡</p></div><div class="photo-grid" id="photoGrid"></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">The things I notice</div><h2>Why my heart chooses you</h2><p>It's not just the big things. It's the way you make ordinary moments feel safe and special.</p></div><div class="qualities"><article class="quality"><div class="emoji">🤍</div><h3>You choose understanding</h3><p>I know I get angry easily, but you don't turn everything into a fight. You calmly try to solve things with me. Even when you're angry, you don't use hurtful words.</p></article><article class="quality"><div class="emoji">🌷</div><h3>You care about my comfort</h3><p>You always check whether I'm comfortable in a situation. If I'm not, you do your best to make things easier and make me feel okay.</p></article><article class="quality"><div class="emoji">🫶</div><h3>You're my safe person</h3><p>You're my partner and my friend — someone I can share anything with. I love how calm and mature you are, and how you don't judge people easily.</p></article></div><div class="quote">You make me feel that love can be gentle, patient and safe.</div></div></section>
+<section style="background:#fbf0ed"><div class="wrap"><div class="section-head"><div class="eyebrow">Our language</div><h2>Just us things</h2><p>Some words only need to make sense to two people.</p></div><div class="paper" style="max-width:700px;margin:auto;text-align:center"><p style="font:1.35rem 'Playfair Display';color:var(--rose)">Dudu · Bubu · Gundu kutty · Maa</p><p>You're my Dudu and Bubu, you call me your Gundu kutty, and somehow “Maa” finds its way into almost every WhatsApp chat. Our own little language. ♡</p><div class="chat"><div class="bubble"><small>Vishaliii kutty</small>ena venum onaku?</div><div class="bubble mine"><small>Gundu kutty</small>nee tha venu</div><div class="bubble mine"><small>Gundu kutty</small>nee tha venu 🥹</div><div class="bubble"><small>Vishaliii kutty</small>Maa ❤️</div></div><p class="tiny">A tiny recreation of the conversation that became our beginning.</p></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Our kind of fun</div><h2>Things I want more of with you</h2><p>Because the best plans are the ones where we're together.</p></div><div class="bucket"><div>🍜 Trying new foods and discovering different places to eat</div><div>🎬 Movie dates at the theatre</div><div>🎮 Playing games and being silly</div><div>🏸 Our weekly badminton days</div><div>🚴 Cycling together — let's do it more often!</div><div>🏍️ Little bike rides with you</div><div>🛗 Our little lift-romance moments</div><div>😂 Talking about childhood memories and laughing until we can't anymore</div></div></div></section>
+<section style="background:#fbf0ed"><div class="wrap"><div class="section-head"><div class="eyebrow">A promise to our future</div><h2>Someday, somewhere, with you</h2><p>One day we'll look back at this list and smile at all the things we've done.</p></div><div class="bucket"><div>✈️ Travel to Europe or somewhere in Asia, like Thailand</div><div>🌙 A long car ride, especially at night</div><div>🏔️ A cosy hotel stay in a hill station</div><div>🧗 Trying new adventure activities together</div><div>🌆 Roaming around new cities with no rush</div><div>💗 Building the life and future we've been dreaming about</div></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Let's see how well you know us</div><h2>A tiny us-quiz</h2><p>Just for fun, Dudu. You better know these! 😘</p></div><div class="paper quizbox"><div class="question" id="question">Where did our story begin?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn" id="nextBtn" style="display:none;margin-top:10px">Next question ♡</button></div></div></section>
+<section style="background:#fbf0ed"><div class="wrap"><div class="section-head"><div class="eyebrow">For different kinds of days</div><h2>Open when…</h2><p>Little notes from me, whenever you need them.</p></div><div class="open-grid"><button class="envelope" data-note="You are loved more than you know. Take a breath, rest a little, and remember that you don't have to figure everything out today. I'm right here. ♡"><span>💌</span><b>Open when you're tired</b><small class="tiny">A little reminder to rest</small></button><button class="envelope" data-note="If today feels difficult, remember how far you've already come. I see how hard you're working, and I'm proud of you. We'll take the next step together. ♡"><span>🌷</span><b>Open when things feel hard</b><small class="tiny">A reminder that I believe in you</small></button><button class="envelope" data-note="Maa, remember our silly conversations, our laughter, our food adventures and all the little things that make us us. I love you, thangamey. 😘"><span>🥹</span><b>Open when you miss me</b><small class="tiny">A little piece of me</small></button></div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">A letter from your girl</div><h2>Read this whenever you need it</h2></div><div class="paper" style="max-width:760px;margin:auto"><div class="letter">I love you, thangamey 😘
 
-<header class="hero" id="home">
- <div class="hero-inner">
-  <div class="eyebrow">a tiny place made just for us ♡</div>
-  <span class="bear">🧸 💗 🧸</span>
-  <h1>A Little World<br>Called Us</h1>
-  <p>A little scrapbook of our memories, silly moments, endless love and all the things still waiting for us.</p>
-  <button class="btn" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">Start our journey ♡</button>
-  <p class="eyebrow">made with love, just for you</p>
- </div>
-</header>
+You're doing good, and I see how hard you're working. There are a few things I've requested from you for our future, and I hope you'll keep them close to your heart. I want you to build yourself physically too — and we'll do it together.
 
-<nav>
- <a href="#story">Our story</a><a href="#memories">Memories</a>
- <a href="#quiz">Love quiz</a><a href="#letters">Open when</a>
- <a href="#bucket">Bucket list</a><a href="#final">A letter</a>
-</nav>
+Please don't bottle up anything. Feel free to speak to me about whatever is on your mind. You never have to keep everything to yourself.
 
-<section id="story">
- <div class="section-heading"><p>chapter one</p><h2>Our Little Story ♡</h2><p>Every love story has its own magic...</p></div>
- <div class="timeline">
-  <div class="paper"><span class="date">The beginning ✿</span><h3>How it all started</h3><p>Write about the day we first met and how our story began here.</p></div>
-  <div class="paper"><span class="date">A special moment ♡</span><h3>When you became my favourite person</h3><p>Add a memory that always makes you smile.</p></div>
-  <div class="paper"><span class="date">Today and always</span><h3>Another chapter together</h3><p>Here we are, making more memories and choosing each other.</p></div>
- </div>
-</section>
+This phase may feel hard, but I truly believe we have a fantastic future ahead of us. Remember my requests. I have big hopes for you, and I know we need to work hard and succeed together.
 
-<section id="memories">
- <div class="section-heading"><p>little pieces of forever</p><h2>Memory Lane 📸</h2><p>Some moments deserve their own little frame.</p></div>
- <div class="memory-grid">
-  <div class="polaroid"><div class="photo-placeholder">♡<small>Add our first photo here</small></div><p>Our beginning</p></div>
-  <div class="polaroid"><div class="photo-placeholder">🌷<small>Add a favourite picture</small></div><p>One of my favourite days</p></div>
-  <div class="polaroid"><div class="photo-placeholder">✨<small>Add a silly picture</small></div><p>Us being us</p></div>
-  <div class="polaroid"><div class="photo-placeholder">💌<small>Add another memory</small></div><p>A moment to keep</p></div>
- </div>
-</section>
+I want to keep trying new things with you, laughing with you, travelling with you, growing with you and choosing each other through every phase.
 
-<section id="quiz">
- <div class="section-heading"><p>let's see how well you remember</p><h2>How Well Do You Know Us? 💗</h2><p>A tiny little love quiz!</p></div>
- <div class="paper quiz">
-  <div class="date" id="quiz-count">Question 1 of 5</div>
-  <div class="quiz-question" id="question">Which kind of moments do I love most with you?</div>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback">Choose your answer, hehe ♡</div>
-  <button class="btn" id="next" onclick="nextQuestion()" style="display:none">Next question →</button>
-  <div id="score" style="font-family:'Caveat';font-size:25px"></div>
- </div>
-</section>
-
-<section id="letters">
- <div class="section-heading"><p>little notes from my heart</p><h2>Open When... 💌</h2><p>Pick an envelope whenever you need it.</p></div>
- <div class="envelopes">
-  <button class="envelope" onclick="openLetter(0)"><span>💌</span>Open when you miss me</button>
-  <button class="envelope" onclick="openLetter(1)"><span>💗</span>Open when you need a smile</button>
-  <button class="envelope" onclick="openLetter(2)"><span>🌙</span>Open before you sleep</button>
- </div>
- <div class="paper letter" id="letter">
-  <div class="date">a little note for you ♡</div><p id="letter-text"></p>
- </div>
-</section>
-
-<section id="bucket">
- <div class="section-heading"><p>to be continued...</p><h2>Our Little Bucket List 🌷</h2><p>So many little adventures still waiting for us.</p></div>
- <div class="bucket">
-  <label><input type="checkbox"> Watch a beautiful sunset together</label>
-  <label><input type="checkbox"> Go on a spontaneous little date</label>
-  <label><input type="checkbox"> Take silly photobooth pictures</label>
-  <label><input type="checkbox"> Have a movie night with snacks</label>
-  <label><input type="checkbox"> Visit a place we've never been</label>
-  <label><input type="checkbox"> Make another unforgettable memory</label>
- </div>
-</section>
-
-<section id="final">
- <div class="section-heading"><p>one last thing...</p><h2>For My Favourite Person ♡</h2></div>
- <div class="paper final-letter">
-  <span style="font-size:45px">💐</span>
-  <p>To my favourite person,</p>
-  <p>Thank you for being part of my world. Thank you for the little moments, the laughter, the memories and all the things that make our story ours.</p>
-  <p>This little website is just a small reminder of how much you mean to me. I hope we keep growing, laughing, learning and making beautiful memories together.</p>
-  <h2 style="color:#a76579">Happy Anniversary, my love! ♡</h2>
-  <p>Here's to us, and to all the chapters we haven't written yet.</p>
-  <div class="eyebrow">forever your little person ♡</div>
-  <span class="bear">🐻‍❄️ 💕 🧸</span>
- </div>
-</section>
-
-<footer>made with a whole lot of love ♡</footer>
-
+From your Gundu kutty, with all my love. ♡</div></div></div></section>
+</main>
+<footer class="footer"><div class="eyebrow">25 · 11 · 2024</div><h2 style="font:italic 2rem 'Playfair Display';margin:10px">Still choosing you. Always. ♡</h2><p>Made with love for my Vishaliii kutty</p><p class="tiny">P.S. Maa, this is our little world. 💗</p></footer>
+<div class="modal" id="modal"><div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">A note for you</div><p id="modalText" style="font:1.25rem/1.8 'Playfair Display';white-space:pre-line"></p></div></div>
 <script>
-const questions = [
- {q:"Which kind of moments do I love most with you?",a:["Our silly little moments","Fancy things only","Doing absolutely nothing alone","Being busy all day"],correct:0},
- {q:"What would make a perfect date for us?",a:["A little adventure together","Doing separate things","A work meeting","Staying strangers"],correct:0},
- {q:"What is the best part of our story?",a:["The memories we make","The things we buy","The places we avoid","The time apart"],correct:0},
- {q:"If I could save one thing forever, what would it be?",a:["Our happiest memories","A shopping receipt","An empty calendar","A boring Monday"],correct:0},
- {q:"What's my favourite thing about us?",a:["That we're a team","That we never talk","That we compete all day","That we don't make memories"],correct:0}
-];
-let current=0,points=0,answered=false;
-function renderQuestion(){
- answered=false;
- document.getElementById('quiz-count').textContent=`Question ${current+1} of ${questions.length}`;
- document.getElementById('question').textContent=questions[current].q;
- document.getElementById('feedback').textContent="Choose your answer, hehe ♡";
- document.getElementById('next').style.display="none";
- document.getElementById('score').textContent="";
- const box=document.getElementById('answers');box.innerHTML="";
- questions[current].a.forEach((answer,i)=>{
-  const b=document.createElement('button');b.className='answer';b.textContent=answer;
-  b.onclick=()=>chooseAnswer(i,b);box.appendChild(b);
- });
-}
-function chooseAnswer(i,button){
- if(answered)return;answered=true;
- document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
- if(i===questions[current].correct){points++;document.getElementById('feedback').textContent="Yay! You know us so well! 💗"}
- else{document.getElementById('feedback').textContent="Hehe, that's okay! More memories to make ♡"}
- button.classList.add('selected');
- document.getElementById('next').style.display="inline-block";
-}
-function nextQuestion(){
- current++;
- if(current<questions.length)renderQuestion();
- else{
-  document.getElementById('quiz-count').textContent="Our little quiz is complete!";
-  document.getElementById('question').textContent="You scored "+points+" out of "+questions.length+" 💕";
-  document.getElementById('answers').innerHTML="";
-  document.getElementById('feedback').textContent="No score could ever measure what you mean to me.";
-  document.getElementById('next').textContent="Play again ↻";
-  document.getElementById('next').onclick=()=>{current=0;points=0;document.getElementById('next').onclick=nextQuestion;document.getElementById('next').textContent="Next question →";renderQuestion()};
- }
-}
-renderQuestion();
-
-const letters=[
- "If you miss me, just remember that somewhere in this big world there's someone who is always thinking of you. Sending you the biggest hug. I wish I could be right there beside you. ♡",
- "I hope this little note makes you smile. Remember all our silly moments and know that you make my world a little brighter. You are loved, always. 💗",
- "Before you sleep, remember that you are special to me. I hope tomorrow brings you happiness, peace and lots of reasons to smile. Goodnight, my love. 🌙"
-];
-function openLetter(i){
- document.getElementById('letter-text').textContent=letters[i];
- document.getElementById('letter').classList.add('show');
- document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});
-}
-setInterval(()=>{
- const h=document.createElement('div');h.className='heart';
- h.textContent=['♡','♥','✿','✨'][Math.floor(Math.random()*4)];
- h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*17)+'px';
- h.style.color=['#d58da2','#bd9bcf','#dba9a8'][Math.floor(Math.random()*3)];
- document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
-},1100);
+const photos=[['photo-page-02.jpeg','Our night-time little moment'],['photo-page-04.jpeg','A favourite selfie'],['photo-page-05.jpeg','A day out together'],['photo-page-06.jpeg','Just us'],['photo-page-07.jpeg','Smiles under the trees'],['photo-page-08.jpeg','Matching black outfits'],['photo-page-09.jpeg','A traditional day'],['photo-page-10.jpeg','Dressed up together'],['photo-page-11.jpeg','A mirror memory'],['photo-page-13.jpeg','Comfy moments'],['photo-page-14.jpeg','Sunglasses and sunshine'],['photo-page-15.jpeg','A kiss to remember'],['photo-page-16.jpeg','A little stolen kiss'],['photo-page-17.jpeg','Our bike-ride memory'],['photo-page-18.jpeg','Out and about'],['photo-page-19.jpeg','Forehead kisses'],['photo-page-20.jpeg','Close to you'],['photo-page-24.jpeg','Flowers and us'],['photo-page-25.jpeg','Black outfit mirror selfie'],['photo-page-28.jpeg','Traditional together'],['photo-page-29.jpeg','White outfits'],['photo-page-30.jpeg','Elevator selfie'],['photo-page-31.jpeg','One more mirror memory']];
+const grid=document.getElementById('photoGrid');photos.forEach((p,i)=>{const fig=document.createElement('figure');fig.className='photo';fig.style.setProperty('--tilt',`${(i%5-2)*1.1}deg`);const img=document.createElement('img');img.src=p[0];img.alt=p[1];img.loading='lazy';img.onerror=()=>{img.style.display='none';fig.style.minHeight='150px';fig.style.display='grid';fig.style.placeItems='center';fig.insertAdjacentHTML('afterbegin','<span style="color:#b88d8b;font-size:.8rem">Photo loading…</span>')};const cap=document.createElement('figcaption');cap.textContent=p[1];fig.append(img,cap);grid.append(fig)});
+const quiz=[{q:'Where did our story begin?',a:['At university','At a café','On a trip'],c:0,why:'Our first year at university — where you became my first nicest guy friend.'},{q:'What date did we officially become us?',a:['25 November 2024','14 February 2025','1 January 2024'],c:0,why:'25 November 2024. The date our story changed forever.'},{q:'What did I answer when you asked “ena venum onaku?”',a:['Food!','nee tha venu','A holiday'],c:1,why:'nee tha venu — and you know I said it twice. ♡'},{q:'What do we play together every week these days?',a:['Tennis','Badminton','Cricket'],c:1,why:'Our weekly badminton dates! 🏸'},{q:'What word appears in almost every WhatsApp chat?',a:['Hello','Maa','Goodnight'],c:1,why:'Maa, obviously. It is basically our signature.'}];let qi=0;function renderQ(){const q=quiz[qi];document.getElementById('question').textContent=q.q;const a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{[...a.children].forEach(x=>x.disabled=true);document.getElementById('feedback').textContent=i===q.c?'Correct! '+q.why:'Not quite, maa! '+q.why;document.getElementById('nextBtn').style.display='inline-block';};a.append(b)});document.getElementById('feedback').textContent='';document.getElementById('nextBtn').style.display='none'}document.getElementById('nextBtn').onclick=()=>{qi=(qi+1)%quiz.length;renderQ();document.getElementById('nextBtn').textContent=qi===0?'Play again ♡':'Next question ♡'};renderQ();
+document.querySelectorAll('.envelope').forEach(b=>b.onclick=()=>{document.getElementById('modalText').textContent=b.dataset.note;document.getElementById('modal').classList.add('show')});document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+function heart(){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','ღ'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*17)+'px';h.style.animationDuration=(6+Math.random()*5)+'s';document.getElementById('hearts').append(h);setTimeout(()=>h.remove(),11000)}setInterval(heart,1400);
 </script>
-</body>
-</html>
+</body></html>
