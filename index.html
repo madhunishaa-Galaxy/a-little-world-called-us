@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World Called Us ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --pink:#e9aebc; --rose:#b96f83; --cream:#fff9f1;
+  --paper:#fffdf9; --ink:#634b50; --lav:#e9e0f2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.hero{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:50px 20px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 20% 20%,#f7dce2,transparent 35%),
+ radial-gradient(circle at 85% 75%,#e9e0f2,transparent 32%),#fff8f0
+}
+.hero-inner{max-width:700px;position:relative;z-index:1}
+.eyebrow{font-family:'Caveat';font-size:25px;color:var(--rose)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+.hero h1{font-size:clamp(43px,8vw,76px);line-height:1.08;margin:15px 0;color:#895565}
+.hero p{font-size:16px;line-height:1.8;max-width:480px;margin:18px auto}
+.bear{font-size:65px;display:block;margin:18px auto;animation:bob 2.5s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.btn{
+ border:0;background:#b9788a;color:white;padding:14px 25px;border-radius:30px;
+ box-shadow:0 6px 15px #b9788a33;transition:.2s
+}
+.btn:hover{transform:translateY(-3px);background:#9e5f73}
+nav{position:sticky;top:0;z-index:10;background:#fffaf2ee;backdrop-filter:blur(10px);
+ display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid #efdce0}
+nav a{color:#805c67;text-decoration:none;font-size:12px;padding:8px 11px;border-radius:20px}
+nav a:hover{background:#f4e1e5}
+section{padding:75px 20px;max-width:1050px;margin:auto}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-size:clamp(30px,5vw,43px);margin:8px}
+.section-heading p{font-family:'Caveat';font-size:23px;color:#ad7785;margin:5px}
+.paper{background:var(--paper);padding:25px;border-radius:5px;box-shadow:0 7px 25px #79545b12;
+ border:1px solid #f0e3df;position:relative}
+.paper:after{content:"";position:absolute;inset:7px;border:1px dashed #e9cdd2;pointer-events:none}
+.timeline{max-width:650px;margin:auto;display:grid;gap:17px}
+.timeline .paper{padding:22px 27px}
+.timeline h3{margin:5px 0;color:#a56779}
+.date{font-family:'Caveat';font-size:19px;color:#b77c8a}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.polaroid{background:white;padding:12px 12px 25px;box-shadow:0 5px 18px #79545b20;transform:rotate(-1deg);transition:.25s}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) translateY(-6px)}
+.photo-placeholder{height:190px;background:linear-gradient(135deg,#f6dce1,#f3e8dc,#e8e0f0);
+ display:grid;place-items:center;text-align:center;color:#9b6e7b;font-size:43px}
+.photo-placeholder small{display:block;font-size:12px}
+.polaroid p{text-align:center;font-family:'Caveat';font-size:21px;margin:13px 0 0}
+.quiz{max-width:650px;margin:auto;text-align:center}
+.quiz-question{font-family:'Playfair Display';font-size:23px;margin:12px 0 20px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#fff;border:1px solid #e8cbd2;border-radius:14px;padding:14px;color:#795663}
+.answer:hover,.answer.selected{background:#f7e5e9;border-color:#c88999}
+.feedback{min-height:30px;margin:18px;font-family:'Caveat';font-size:22px;color:#a15e75}
+.envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.envelope{background:#f4e3e6;border:1px solid #e8cbd2;border-radius:12px;padding:25px 15px;text-align:center;
+ color:#805664;transition:.2s}
+.envelope:hover{transform:translateY(-5px);background:#f0d9e0}
+.envelope span{display:block;font-size:38px;margin-bottom:8px}
+.letter{display:none;margin-top:20px;line-height:1.8}
+.letter.show{display:block}
+.bucket{max-width:650px;margin:auto;display:grid;gap:12px}
+.bucket label{background:white;padding:15px 18px;border-radius:12px;border:1px solid #f0dfe1;cursor:pointer}
+.bucket input{accent-color:#b9788a;margin-right:10px}
+.final-letter{max-width:720px;margin:auto;text-align:center;line-height:2}
+footer{text-align:center;padding:35px 15px;color:#a87b86;font-family:'Caveat';font-size:22px}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:20;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:550px){
+ section{padding:55px 17px}.answers{grid-template-columns:1fr}
+ nav{gap:2px}nav a{font-size:11px;padding:7px}
+ .photo-placeholder{height:165px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">a tiny place made just for us ♡</div>
+  <span class="bear">🧸 💗 🧸</span>
+  <h1>A Little World<br>Called Us</h1>
+  <p>A little scrapbook of our memories, silly moments, endless love and all the things still waiting for us.</p>
+  <button class="btn" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">Start our journey ♡</button>
+  <p class="eyebrow">made with love, just for you</p>
+ </div>
+</header>
+
+<nav>
+ <a href="#story">Our story</a><a href="#memories">Memories</a>
+ <a href="#quiz">Love quiz</a><a href="#letters">Open when</a>
+ <a href="#bucket">Bucket list</a><a href="#final">A letter</a>
+</nav>
+
+<section id="story">
+ <div class="section-heading"><p>chapter one</p><h2>Our Little Story ♡</h2><p>Every love story has its own magic...</p></div>
+ <div class="timeline">
+  <div class="paper"><span class="date">The beginning ✿</span><h3>How it all started</h3><p>Write about the day we first met and how our story began here.</p></div>
+  <div class="paper"><span class="date">A special moment ♡</span><h3>When you became my favourite person</h3><p>Add a memory that always makes you smile.</p></div>
+  <div class="paper"><span class="date">Today and always</span><h3>Another chapter together</h3><p>Here we are, making more memories and choosing each other.</p></div>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="section-heading"><p>little pieces of forever</p><h2>Memory Lane 📸</h2><p>Some moments deserve their own little frame.</p></div>
+ <div class="memory-grid">
+  <div class="polaroid"><div class="photo-placeholder">♡<small>Add our first photo here</small></div><p>Our beginning</p></div>
+  <div class="polaroid"><div class="photo-placeholder">🌷<small>Add a favourite picture</small></div><p>One of my favourite days</p></div>
+  <div class="polaroid"><div class="photo-placeholder">✨<small>Add a silly picture</small></div><p>Us being us</p></div>
+  <div class="polaroid"><div class="photo-placeholder">💌<small>Add another memory</small></div><p>A moment to keep</p></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="section-heading"><p>let's see how well you remember</p><h2>How Well Do You Know Us? 💗</h2><p>A tiny little love quiz!</p></div>
+ <div class="paper quiz">
+  <div class="date" id="quiz-count">Question 1 of 5</div>
+  <div class="quiz-question" id="question">Which kind of moments do I love most with you?</div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback">Choose your answer, hehe ♡</div>
+  <button class="btn" id="next" onclick="nextQuestion()" style="display:none">Next question →</button>
+  <div id="score" style="font-family:'Caveat';font-size:25px"></div>
+ </div>
+</section>
+
+<section id="letters">
+ <div class="section-heading"><p>little notes from my heart</p><h2>Open When... 💌</h2><p>Pick an envelope whenever you need it.</p></div>
+ <div class="envelopes">
+  <button class="envelope" onclick="openLetter(0)"><span>💌</span>Open when you miss me</button>
+  <button class="envelope" onclick="openLetter(1)"><span>💗</span>Open when you need a smile</button>
+  <button class="envelope" onclick="openLetter(2)"><span>🌙</span>Open before you sleep</button>
+ </div>
+ <div class="paper letter" id="letter">
+  <div class="date">a little note for you ♡</div><p id="letter-text"></p>
+ </div>
+</section>
+
+<section id="bucket">
+ <div class="section-heading"><p>to be continued...</p><h2>Our Little Bucket List 🌷</h2><p>So many little adventures still waiting for us.</p></div>
+ <div class="bucket">
+  <label><input type="checkbox"> Watch a beautiful sunset together</label>
+  <label><input type="checkbox"> Go on a spontaneous little date</label>
+  <label><input type="checkbox"> Take silly photobooth pictures</label>
+  <label><input type="checkbox"> Have a movie night with snacks</label>
+  <label><input type="checkbox"> Visit a place we've never been</label>
+  <label><input type="checkbox"> Make another unforgettable memory</label>
+ </div>
+</section>
+
+<section id="final">
+ <div class="section-heading"><p>one last thing...</p><h2>For My Favourite Person ♡</h2></div>
+ <div class="paper final-letter">
+  <span style="font-size:45px">💐</span>
+  <p>To my favourite person,</p>
+  <p>Thank you for being part of my world. Thank you for the little moments, the laughter, the memories and all the things that make our story ours.</p>
+  <p>This little website is just a small reminder of how much you mean to me. I hope we keep growing, laughing, learning and making beautiful memories together.</p>
+  <h2 style="color:#a76579">Happy Anniversary, my love! ♡</h2>
+  <p>Here's to us, and to all the chapters we haven't written yet.</p>
+  <div class="eyebrow">forever your little person ♡</div>
+  <span class="bear">🐻‍❄️ 💕 🧸</span>
+ </div>
+</section>
+
+<footer>made with a whole lot of love ♡</footer>
+
+<script>
+const questions = [
+ {q:"Which kind of moments do I love most with you?",a:["Our silly little moments","Fancy things only","Doing absolutely nothing alone","Being busy all day"],correct:0},
+ {q:"What would make a perfect date for us?",a:["A little adventure together","Doing separate things","A work meeting","Staying strangers"],correct:0},
+ {q:"What is the best part of our story?",a:["The memories we make","The things we buy","The places we avoid","The time apart"],correct:0},
+ {q:"If I could save one thing forever, what would it be?",a:["Our happiest memories","A shopping receipt","An empty calendar","A boring Monday"],correct:0},
+ {q:"What's my favourite thing about us?",a:["That we're a team","That we never talk","That we compete all day","That we don't make memories"],correct:0}
+];
+let current=0,points=0,answered=false;
+function renderQuestion(){
+ answered=false;
+ document.getElementById('quiz-count').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('question').textContent=questions[current].q;
+ document.getElementById('feedback').textContent="Choose your answer, hehe ♡";
+ document.getElementById('next').style.display="none";
+ document.getElementById('score').textContent="";
+ const box=document.getElementById('answers');box.innerHTML="";
+ questions[current].a.forEach((answer,i)=>{
+  const b=document.createElement('button');b.className='answer';b.textContent=answer;
+  b.onclick=()=>chooseAnswer(i,b);box.appendChild(b);
+ });
+}
+function chooseAnswer(i,button){
+ if(answered)return;answered=true;
+ document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+ if(i===questions[current].correct){points++;document.getElementById('feedback').textContent="Yay! You know us so well! 💗"}
+ else{document.getElementById('feedback').textContent="Hehe, that's okay! More memories to make ♡"}
+ button.classList.add('selected');
+ document.getElementById('next').style.display="inline-block";
+}
+function nextQuestion(){
+ current++;
+ if(current<questions.length)renderQuestion();
+ else{
+  document.getElementById('quiz-count').textContent="Our little quiz is complete!";
+  document.getElementById('question').textContent="You scored "+points+" out of "+questions.length+" 💕";
+  document.getElementById('answers').innerHTML="";
+  document.getElementById('feedback').textContent="No score could ever measure what you mean to me.";
+  document.getElementById('next').textContent="Play again ↻";
+  document.getElementById('next').onclick=()=>{current=0;points=0;document.getElementById('next').onclick=nextQuestion;document.getElementById('next').textContent="Next question →";renderQuestion()};
+ }
+}
+renderQuestion();
+
+const letters=[
+ "If you miss me, just remember that somewhere in this big world there's someone who is always thinking of you. Sending you the biggest hug. I wish I could be right there beside you. ♡",
+ "I hope this little note makes you smile. Remember all our silly moments and know that you make my world a little brighter. You are loved, always. 💗",
+ "Before you sleep, remember that you are special to me. I hope tomorrow brings you happiness, peace and lots of reasons to smile. Goodnight, my love. 🌙"
+];
+function openLetter(i){
+ document.getElementById('letter-text').textContent=letters[i];
+ document.getElementById('letter').classList.add('show');
+ document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});
+}
+setInterval(()=>{
+ const h=document.createElement('div');h.className='heart';
+ h.textContent=['♡','♥','✿','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*17)+'px';
+ h.style.color=['#d58da2','#bd9bcf','#dba9a8'][Math.floor(Math.random()*3)];
+ document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
+},1100);
+</script>
+</body>
+</html>
